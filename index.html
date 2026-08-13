@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinza's Brow Bar &amp; Spa | Eyebrow Threading &amp; Spa Services in Norman, OK</title>
+<meta name="description" content="Kinza's Brow Bar & Spa in Norman, OK — expert eyebrow threading, shaping, tinting, lash lifts, facials & waxing. Walk-ins welcome. 4.8 stars, 140+ reviews.">
+<link rel="icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3DvFCl3iAqw2IySXddme4qMwG7f/hf_20260813_033815_87b2423a-d2d5-44dc-b5b7-2bc1a4a3b563.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f9d7e6;
+    --blush-light: #fdf1f7;
+    --cream: #faf7f4;
+    --gold: #c9a227;
+    --gold-dark: #9c7d1c;
+    --magenta: #d6237c;
+    --magenta-dark: #9e1a5c;
+    --brown: #201c1d;
+    --ink: #201c1d;
+    --white: #ffffff;
+    --shadow: 0 20px 50px -20px rgba(28, 20, 24, 0.32);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--brown);
+  }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .eyebrow-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--magenta-dark);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 34px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--magenta), var(--magenta-dark));
+    color: var(--white);
+    box-shadow: 0 12px 30px -10px rgba(158, 26, 92, 0.55);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -8px rgba(158, 26, 92, 0.65); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold-dark);
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--white); transform: translateY(-3px); }
+
+  .btn-light {
+    background: var(--white);
+    color: var(--magenta-dark);
+  }
+  .btn-light:hover { transform: translateY(-3px); }
+
+  /* ===== Header ===== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(250, 247, 244, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(185, 144, 90, 0.15);
+    transition: box-shadow 0.3s ease;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--magenta-dark), #ff6fb4, var(--magenta), #ff6fb4, var(--magenta-dark));
+    box-shadow: 0 0 10px 1px rgba(214,35,124,0.7), 0 0 22px 3px rgba(255,111,180,0.4);
+  }
+  header.scrolled { box-shadow: 0 8px 24px -18px rgba(0,0,0,0.25); }
+
+  /* Stripe accent — echoes the black & white striped wall in-shop */
+  .stripe-divider {
+    height: 14px;
+    background-image: repeating-linear-gradient(45deg, #171313 0px, #171313 14px, #f5f0ec 14px, #f5f0ec 28px);
+    box-shadow: inset 0 3px 6px -3px rgba(0,0,0,0.35), inset 0 -3px 6px -3px rgba(0,0,0,0.35);
+  }
+
+  /* Checkerboard accent — echoes the boxwood "grass wall" squares in-shop */
+  .grass-pattern {
+    background-image:
+      linear-gradient(rgba(250,247,244,0.9), rgba(250,247,244,0.9)),
+      repeating-conic-gradient(#5c7a4e 0% 25%, #7a9c68 0% 50%);
+    background-size: 100% 100%, 34px 34px;
+    background-blend-mode: normal;
+  }
+
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brown);
+  }
+  .logo span { color: var(--magenta-dark); }
+
+  nav ul { display: flex; gap: 34px; }
+  nav a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--brown);
+    position: relative;
+    padding: 4px 0;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1.5px;
+    background: var(--magenta);
+    transition: width 0.25s ease;
+  }
+  nav a:hover::after { width: 100%; }
+
+  .nav-cta { display: flex; align-items: center; gap: 18px; }
+  .nav-phone {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--magenta-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .menu-toggle span { width: 24px; height: 2px; background: var(--brown); border-radius: 2px; }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 90px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(120deg, rgba(24,14,20,0.72), rgba(70,15,45,0.38) 55%, rgba(214,35,124,0.18)), url('images/hero-shop.jpg');
+    background-size: cover;
+    background-position: center 35%;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    padding: 60px 28px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero .eyebrow-label { color: #ffcfe6; }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { color: #ff9cc9; font-style: italic; }
+  .hero p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .hero-stats div { color: var(--white); }
+  .hero-stats strong { font-family: 'Playfair Display', serif; font-size: 1.7rem; display: block; }
+  .hero-stats span { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--white);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+  }
+  .scroll-cue::after {
+    content: '';
+    width: 1px; height: 34px;
+    background: rgba(255,255,255,0.6);
+    animation: scrollPulse 1.8s infinite ease-in-out;
+  }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  /* ===== Section shared ===== */
+  section { padding: 110px 0; position: relative; }
+  .section-head { max-width: 620px; margin: 0 auto 60px; text-align: center; }
+  .section-head h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); }
+  .section-head p { color: #7a685f; margin-top: 14px; font-size: 1rem; }
+
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== About ===== */
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-wrap img {
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -26px;
+    right: -26px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 20px 26px;
+    text-align: center;
+  }
+  .about-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--magenta-dark); }
+  .about-badge span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7a71; }
+
+  .about-copy h2 { margin-bottom: 20px; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .about-copy p { color: #6d5c53; margin-bottom: 18px; }
+  .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+  .about-point {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    color: var(--brown);
+  }
+  .about-point .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Meet the Team ===== */
+  .team { background: var(--white); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .team-copy h2 { margin-bottom: 20px; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .team-copy p { color: #6d5c53; margin-bottom: 18px; }
+  .team-img-wrap img {
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* ===== Services ===== */
+  .services { background: var(--blush-light); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 34px 28px;
+    box-shadow: 0 14px 34px -22px rgba(90,69,61,0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(185,144,90,0.12);
+  }
+  .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+  .service-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blush), #fbe6f0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+  .service-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .service-card p { font-size: 0.9rem; color: #7a685f; margin-bottom: 14px; }
+  .service-price { font-size: 0.85rem; font-weight: 600; color: var(--magenta-dark); letter-spacing: 0.02em; }
+
+  .services-note {
+    text-align: center;
+    margin-top: 44px;
+    color: #7a685f;
+    font-size: 0.9rem;
+  }
+
+  /* ===== Real Results ===== */
+  .results { padding: 100px 0; }
+  .results .section-head p { color: #5c5049; }
+  .results-frame {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 14px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(28,20,24,0.06);
+  }
+  .results-frame img { border-radius: 12px; width: 100%; }
+
+  /* ===== Gallery strip ===== */
+  .gallery { background: var(--cream); padding: 90px 0; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .gallery-grid img {
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    object-fit: cover;
+    width: 100%;
+  }
+  .gallery-text h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 18px; }
+  .gallery-text p { color: #6d5c53; margin-bottom: 26px; }
+
+  /* ===== Testimonials ===== */
+  .reviews { background: var(--brown); color: var(--white); }
+  .reviews .section-head h2, .reviews .section-head p { color: var(--white); }
+  .reviews .section-head p { color: rgba(255,255,255,0.75); }
+  .stars { color: #f3c98a; letter-spacing: 2px; font-size: 0.95rem; margin-bottom: 14px; }
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 30px 26px;
+  }
+  .review-card p { font-size: 0.92rem; color: rgba(255,255,255,0.88); margin-bottom: 20px; }
+  .review-name { font-weight: 600; font-size: 0.9rem; }
+  .review-role { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+  .review-rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px 22px;
+    border-radius: 999px;
+    margin: 0 auto 10px;
+  }
+  .review-rating-badge strong { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+
+  /* ===== Hours + Location ===== */
+  .visit { background: var(--white); }
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: stretch;
+  }
+  .visit-card {
+    background: var(--blush-light);
+    border-radius: 18px;
+    padding: 40px;
+  }
+  .visit-card h3 { font-size: 1.3rem; margin-bottom: 22px; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba(185,144,90,0.3);
+    font-size: 0.92rem;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row span:first-child { color: var(--brown); font-weight: 500; }
+  .hours-row span:last-child { color: #7a685f; }
+  .visit-detail { display: flex; gap: 14px; margin-top: 24px; align-items: flex-start; }
+  .visit-detail .ico {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .visit-detail strong { display: block; font-size: 0.92rem; color: var(--brown); }
+  .visit-detail span { font-size: 0.88rem; color: #7a685f; }
+
+  .map-wrap {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    min-height: 340px;
+  }
+  .map-wrap iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
+
+  /* ===== Contact ===== */
+  .contact { background: var(--blush-light); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 50px;
+  }
+  .contact-info h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 16px; }
+  .contact-info p { color: #6d5c53; margin-bottom: 30px; }
+  .contact-info a.contact-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    color: var(--brown);
+    font-weight: 500;
+  }
+  .contact-info .ico {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px -10px rgba(90,69,61,0.3);
+  }
+  .social-row { display: flex; gap: 12px; margin-top: 30px; }
+  .social-row a {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px -10px rgba(90,69,61,0.3);
+    transition: transform 0.25s ease;
+  }
+  .social-row a:hover { transform: translateY(-4px); }
+
+  form.contact-form {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 42px;
+    box-shadow: var(--shadow);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--brown); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #ecdccf;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.92rem;
+    color: var(--ink);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-note { font-size: 0.78rem; color: #9a897f; margin-top: 14px; }
+  .form-success {
+    display: none;
+    background: #eef6ee;
+    color: #3f6e46;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    margin-top: 16px;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.7);
+    padding: 60px 0 26px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--white); margin-bottom: 14px; }
+  .footer-grid p { font-size: 0.88rem; line-height: 1.8; }
+  .footer-col h4 { color: var(--white); font-size: 0.92rem; margin-bottom: 16px; font-weight: 600; }
+  .footer-col ul li { margin-bottom: 10px; font-size: 0.88rem; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 26px;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    nav, .nav-phone { display: none; }
+    .menu-toggle { display: flex; }
+    .about-grid, .team-grid, .gallery-grid, .visit-grid, .contact-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .review-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-badge { position: static; margin-top: -40px; margin-left: 20px; display: inline-block; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .services-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 0; }
+    .hero-stats { gap: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav-wrap">
+    <a href="#home" class="logo"><span>Kinza's</span>&nbsp;Brow Bar &amp; Spa</a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+14054733752">📞 (405) 473-3752</a>
+      <a class="btn btn-primary" href="#contact" style="padding:11px 24px;">Book a Visit</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow-label">Norman, Oklahoma · Est. 2020</span>
+    <h1>Beautifully Shaped Brows, <em>Effortlessly</em> You</h1>
+    <p>Norman's favorite brow bar for expert threading, shaping, tinting &amp; spa care — walk-ins always welcome, family owned, and trusted by thousands of happy clients.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Book Your Appointment</a>
+      <a href="tel:+14054733752" class="btn btn-light">Call (405) 473-3752</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>4.8 ★</strong><span>140+ Google Reviews</span></div>
+      <div><strong>5+ Yrs</strong><span>Serving Norman</span></div>
+      <div><strong>Walk-Ins</strong><span>Always Welcome</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-img-wrap fade-up">
+      <img src="images/about-shop.jpg" alt="Inside Kinza's Brow Bar & Spa — pink accent wall, styling stations and mirrors">
+      <div class="about-badge"><strong>140+</strong><span>5-Star Reviews</span></div>
+    </div>
+    <div class="about-copy fade-up">
+      <span class="eyebrow-label">Our Story</span>
+      <h2>A Family-Owned Brow Bar Norman Trusts</h2>
+      <p>Since 2020, Kinza and her team have been perfecting brows and pampering clients from our cozy studio on West Main Street. What started as a single threading chair has grown into Norman's go-to spot for brows, lashes, waxing, and facials — without ever losing that personal, welcoming touch.</p>
+      <p>Whether you're a first-time walk-in or a client of five-plus years, our artists take the time to listen, shape brows that suit <em>you</em>, and send you off feeling confident.</p>
+      <div class="about-points">
+        <div class="about-point"><span class="dot"></span> Walk-ins welcome, first come first served</div>
+        <div class="about-point"><span class="dot"></span> Family owned &amp; operated since 2020</div>
+        <div class="about-point"><span class="dot"></span> Skilled artists: Kinza, Sana, Vanessa &amp; Gracie</div>
+        <div class="about-point"><span class="dot"></span> Proud to support OU &amp; Norman High students</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="container team-grid">
+    <div class="team-copy fade-up">
+      <span class="eyebrow-label">Meet the Team</span>
+      <h2>The Faces Behind Your Favorite Brows</h2>
+      <p>Kinza built this shop around a simple idea: every client should leave feeling seen, cared for, and confident. That same warmth carries through her whole team of artists — skilled, welcoming, and always up for a laugh between appointments.</p>
+      <p>Come say hi next time you're in — we love getting to know our regulars (and future regulars).</p>
+      <a href="#contact" class="btn btn-outline">Come Say Hi</a>
+    </div>
+    <div class="team-img-wrap fade-up">
+      <img src="images/team.jpg" alt="Kinza and her team at Kinza's Brow Bar & Spa">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="eyebrow-label">What We Offer</span>
+      <h2>Brow &amp; Spa Services</h2>
+      <p>From precision threading to relaxing facials, every service is tailored to you. Prices vary by artist and add-ons — call for an exact quote.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">✦</div>
+        <h3>Eyebrow Threading</h3>
+        <p>Our signature service — precise, long-lasting shaping using traditional threading technique. In and out in 15-20 minutes.</p>
+        <div class="service-price">From $15</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">◡</div>
+        <h3>Eyebrow Shaping &amp; Design</h3>
+        <p>Custom shaping that works with your natural brow — kept full, thick, or sculpted exactly how you like it.</p>
+        <div class="service-price">$15 – $30</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">❀</div>
+        <h3>Brow Tinting</h3>
+        <p>Custom-mixed tint for fuller, more defined brows that hold their color and shape for weeks.</p>
+        <div class="service-price">$20 – $35</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">〰</div>
+        <h3>Full Face Threading</h3>
+        <p>Includes upper lip, chin &amp; face threading for smooth, fuzz-free skin — gentle on sensitive skin.</p>
+        <div class="service-price">$20 – $40</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">☾</div>
+        <h3>Lash Lifts &amp; Lamination</h3>
+        <p>Lifted, curled lashes or laminated brows for a low-maintenance, wide-awake look that lasts for weeks.</p>
+        <div class="service-price">$40 – $65</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">✧</div>
+        <h3>Waxing</h3>
+        <p>Full body, leg, underarm &amp; more — gentle waxing services for smooth results all over.</p>
+        <div class="service-price">Varies</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">❋</div>
+        <h3>Facials &amp; Microdermabrasion</h3>
+        <p>Holistic, natural skincare treatments that refresh your glow and help manage acne &amp; texture.</p>
+        <div class="service-price">$60 – $80</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">✿</div>
+        <h3>Henna</h3>
+        <p>Beautiful henna application for special occasions, done with care and artistry.</p>
+        <div class="service-price">Varies</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">☘</div>
+        <h3>Skincare Consultations</h3>
+        <p>Personalized, natural skincare guidance from Kinza to help you build a routine that actually works.</p>
+        <div class="service-price">Complimentary</div>
+      </div>
+    </div>
+    <p class="services-note">Prices are approximate and may vary by artist, add-ons, and brow complexity. Call <a href="tel:+14054733752" style="color:var(--magenta-dark); font-weight:600;">(405) 473-3752</a> for current pricing.</p>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<section class="results grass-pattern" id="results">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="eyebrow-label">Real Results</span>
+      <h2>See the Difference for Yourself</h2>
+      <p>An actual client, straight from our chair — lash lift &amp; tint. No filters, just fuller-looking lashes.</p>
+    </div>
+    <div class="results-frame fade-up">
+      <img src="images/before-after.jpg" alt="Before and after lash lift and tint results at Kinza's Brow Bar & Spa">
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<section class="gallery">
+  <div class="container gallery-grid">
+    <div class="fade-up">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3DvFCl3iAqw2IySXddme4qMwG7f/hf_20260813_033815_2d344b8a-454a-4b95-b929-b21487310869.png" alt="Beauty and threading tools flat lay at Kinza's Brow Bar & Spa">
+    </div>
+    <div class="gallery-text fade-up">
+      <span class="eyebrow-label">The Details Matter</span>
+      <h2>Clean, Calming, Thoughtfully Done</h2>
+      <p>From our soft, sunlit studio to the tools we use, every detail is chosen to make your visit feel a little more special — because getting your brows done should feel like a treat, not a task.</p>
+      <a href="#services" class="btn btn-outline">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="review-rating-badge"><strong>4.8</strong><span>★★★★★ &nbsp;|&nbsp; 140 Google Reviews</span></div>
+      <h2>Loved by Norman, One Brow at a Time</h2>
+      <p>A few words from clients who keep coming back.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"The very best in the state of Oklahoma. Family owned business, and they make you feel like family every single visit."</p>
+        <div class="review-name">Cody Clark</div>
+        <div class="review-role">Google Review</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"Kinza is THEE eyebrow whisperer. I always leave the shop feeling more confident and gorgeous — she does a great job shaping my brows."</p>
+        <div class="review-name">T M</div>
+        <div class="review-role">Google Review</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"I have been going here for 6 years and it is amazing! Each employee is so kind and does a great job — my eyebrows always look perfect!"</p>
+        <div class="review-name">Presley Shelton</div>
+        <div class="review-role">Google Review</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"Gracie, Vanessa and Kinza are THE BEST. They've been doing my brows for three years and I always leave happy."</p>
+        <div class="review-name">Julia Taylor</div>
+        <div class="review-role">Google Review</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"This is the very best place to get eyebrows threaded in Norman. Everyone does an excellent job, and the wait is never too long."</p>
+        <div class="review-name">Sarah Eichman</div>
+        <div class="review-role">Google Review</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"Loved my first visit — Kinza is very nice and does an excellent job of making you feel welcomed. I am very happy with my eyebrows."</p>
+        <div class="review-name">Tammy Acosta</div>
+        <div class="review-role">Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="container visit-grid">
+    <div class="visit-card fade-up">
+      <h3>Hours &amp; Location</h3>
+      <div class="hours-row"><span>Monday</span><span>12:00 PM – 6:00 PM</span></div>
+      <div class="hours-row"><span>Tuesday – Friday</span><span>11:00 AM – 7:00 PM</span></div>
+      <div class="hours-row"><span>Saturday</span><span>11:00 AM – 7:00 PM</span></div>
+      <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+
+      <div class="visit-detail">
+        <div class="ico">📍</div>
+        <div><strong>Address</strong><span>1108 W Main St #201, Norman, OK 73069</span></div>
+      </div>
+      <div class="visit-detail">
+        <div class="ico">📞</div>
+        <div><strong>Phone</strong><span><a href="tel:+14054733752">(405) 473-3752</a></span></div>
+      </div>
+      <div class="visit-detail">
+        <div class="ico">🚶</div>
+        <div><strong>Walk-Ins</strong><span>Welcome for threading — first come, first served</span></div>
+      </div>
+    </div>
+    <div class="map-wrap fade-up">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3259.5312042572245!2d-97.46335350577465!3d35.21814438499359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87b269c0d0db0cf1%3A0x95f26125960a9a76!2sKinza%E2%80%99s%20Brow%20Bar%20%26%20Spa!5e0!3m2!1sen!2sus!4v1786593504201!5m2!1sen!2sus" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Kinza's Brow Bar & Spa location map"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info fade-up">
+      <span class="eyebrow-label">Get In Touch</span>
+      <h2>Let's Get You Booked</h2>
+      <p>Send us a message and we'll get back to you to confirm your appointment — or skip the wait and give us a call. We take walk-ins for threading too!</p>
+      <a href="tel:+14054733752" class="contact-line"><span class="ico">📞</span> (405) 473-3752</a>
+      <a href="https://www.google.com/maps?q=1108+W+Main+St+%23201,+Norman,+OK+73069" target="_blank" rel="noopener" class="contact-line"><span class="ico">📍</span> 1108 W Main St #201, Norman, OK 73069</a>
+      <a href="https://www.instagram.com/kinzasbrowbarspa/" target="_blank" rel="noopener" class="contact-line"><span class="ico">📷</span> @kinzasbrowbarspa</a>
+      <div class="social-row">
+        <a href="https://www.instagram.com/kinzasbrowbarspa/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com/kbrowspa/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://www.yelp.com/biz/kinzas-brow-bar-and-spa-norman" target="_blank" rel="noopener" aria-label="Yelp">Y</a>
+      </div>
+    </div>
+    <div class="fade-up">
+      <form class="contact-form" id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(405) 555-0123" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service" name="service">
+              <option>Eyebrow Threading</option>
+              <option>Eyebrow Shaping</option>
+              <option>Brow Tinting</option>
+              <option>Full Face Threading</option>
+              <option>Lash Lift / Lamination</option>
+              <option>Waxing</option>
+              <option>Facial / Microdermabrasion</option>
+              <option>Henna</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="preferred">Preferred Day / Time</label>
+            <input type="text" id="preferred" name="preferred" placeholder="e.g. Saturday afternoon">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us a bit about what you're looking for..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Request</button>
+        <p class="form-note">This form opens your email app pre-filled with your request — we'll confirm your appointment as soon as we see it. For faster booking, feel free to call or walk in!</p>
+        <div class="form-success" id="formSuccess">Thanks! Your email app should now be open with your request ready to send.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Kinza's Brow Bar &amp; Spa</div>
+        <p>Norman's family-owned brow bar for expert threading, shaping, tinting, lashes, waxing &amp; facials since 2020. Walk-ins always welcome.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>1108 W Main St #201<br>Norman, OK 73069</li>
+          <li><a href="tel:+14054733752">(405) 473-3752</a></li>
+          <li><a href="https://www.instagram.com/kinzasbrowbarspa/" target="_blank" rel="noopener">@kinzasbrowbarspa</a></li>
+          <li><a href="https://www.facebook.com/kbrowspa/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.yelp.com/biz/kinzas-brow-bar-and-spa-norman" target="_blank" rel="noopener">Yelp Reviews</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kinza's Brow Bar &amp; Spa. All rights reserved.</span>
+      <span>1108 W Main St #201, Norman, OK 73069</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navEl = document.querySelector('nav');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navEl.style.display === 'block';
+    navEl.style.display = isOpen ? 'none' : 'block';
+    if (!isOpen) {
+      navEl.style.position = 'absolute';
+      navEl.style.top = '100%';
+      navEl.style.left = '0';
+      navEl.style.right = '0';
+      navEl.style.background = '#faf7f4';
+      navEl.style.padding = '20px 28px';
+      navEl.style.boxShadow = '0 20px 30px -20px rgba(0,0,0,0.2)';
+      navEl.querySelector('ul').style.flexDirection = 'column';
+      navEl.querySelector('ul').style.gap = '18px';
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  const form = document.getElementById('bookingForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const service = document.getElementById('service').value;
+    const preferred = document.getElementById('preferred').value;
+    const message = document.getElementById('message').value;
+
+    const subject = encodeURIComponent(`Appointment Request — ${service}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nService: ${service}\nPreferred Day/Time: ${preferred}\n\nMessage:\n${message}`
+    );
+    // TODO: replace with the salon's real booking email address
+    window.location.href = `mailto:kinzasbrowbarspa@gmail.com?subject=${subject}&body=${body}`;
+
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
