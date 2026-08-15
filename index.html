@@ -11,14 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --mist: #bfe0e8;
-    --mist-pale: #eaf5f7;
-    --mist-dark: #3c6b76;
+    --mist: #c6e9ef;
+    --mist-pale: #e7f6f8;
+    --mist-dark: #157484;
     --cream: #faf7f4;
     --gold: #c9a227;
     --gold-dark: #9c7d1c;
-    --sunset: #c1602e;
-    --sunset-dark: #8a4520;
+    --sunset: #fc8901;
+    --sunset-dark: #a35801;
     --brown: #201c1d;
     --ink: #201c1d;
     --white: #ffffff;
@@ -27,7 +27,7 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
 
   body {
     font-family: 'Poppins', sans-serif;
@@ -51,6 +51,14 @@
     max-width: 1160px;
     margin: 0 auto;
     padding: 0 28px;
+  }
+
+  /* Prevents grid items from blowing out past their track based on
+     unwrapped content (a common cause of mobile horizontal overflow). */
+  .about-grid > *, .team-grid3 > *, .gallery-grid > *, .visit-grid > *,
+  .contact-grid > *, .services-grid > *, .review-grid > *, .footer-grid > *,
+  .form-row > * {
+    min-width: 0;
   }
 
   .eyebrow-label {
@@ -80,9 +88,9 @@
   .btn-primary {
     background: linear-gradient(135deg, var(--sunset), var(--sunset-dark));
     color: var(--white);
-    box-shadow: 0 12px 30px -10px rgba(138, 69, 32, 0.55);
+    box-shadow: 0 12px 30px -10px rgba(163, 88, 1, 0.55);
   }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -8px rgba(138, 69, 32, 0.65); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -8px rgba(163, 88, 1, 0.65); }
 
   .btn-outline {
     background: transparent;
@@ -112,8 +120,8 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--sunset-dark), #ff9f5a, var(--sunset), #ff9f5a, var(--sunset-dark));
-    box-shadow: 0 0 10px 1px rgba(193,96,46,0.7), 0 0 22px 3px rgba(255,159,90,0.4);
+    background: linear-gradient(90deg, var(--sunset-dark), #fead4d, var(--sunset), #fead4d, var(--sunset-dark));
+    box-shadow: 0 0 10px 1px rgba(252,137,1,0.7), 0 0 22px 3px rgba(254,173,77,0.4);
   }
   header.scrolled { box-shadow: 0 8px 24px -18px rgba(0,0,0,0.25); }
 
@@ -197,6 +205,7 @@
   .hero {
     position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     padding-top: 90px;
@@ -206,7 +215,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(120deg, rgba(24,14,20,0.72), rgba(63,32,15,0.38) 55%, rgba(193,96,46,0.18)), url('images/hero-shop.jpg');
+    background-image: linear-gradient(120deg, rgba(24,14,20,0.72), rgba(63,32,15,0.38) 55%, rgba(252,137,1,0.18)), url('images/hero-shop.jpg');
     background-size: cover;
     background-position: center 35%;
   }
@@ -218,14 +227,14 @@
     margin: 0 auto;
     width: 100%;
   }
-  .hero .eyebrow-label { color: #ffd9b3; }
+  .hero .eyebrow-label { color: #ffd099; }
   .hero h1 {
     font-size: clamp(2.4rem, 5vw, 3.6rem);
     color: var(--white);
     line-height: 1.15;
     margin-bottom: 20px;
   }
-  .hero h1 em { color: #ffb37a; font-style: italic; }
+  .hero h1 em { color: #feb967; font-style: italic; }
   .hero p {
     color: rgba(255,255,255,0.9);
     font-size: 1.05rem;
@@ -373,7 +382,7 @@
   .service-icon {
     width: 46px; height: 46px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--mist), #eaf5f7);
+    background: linear-gradient(135deg, var(--mist), var(--mist-pale));
     display: flex; align-items: center; justify-content: center;
     font-size: 1.3rem;
     margin-bottom: 18px;
@@ -404,6 +413,7 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     border-radius: 20px;
+    overscroll-behavior-x: contain;
   }
   .carousel-track::-webkit-scrollbar { display: none; }
   .carousel-slide {
@@ -419,7 +429,7 @@
     box-shadow: var(--shadow);
     border: 1px solid rgba(28,20,24,0.06);
   }
-  .results-frame img { border-radius: 12px; width: 100%; display: block; }
+  .results-frame img { border-radius: 12px; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
   .carousel-caption {
     text-align: center;
     margin-top: 16px;
@@ -488,6 +498,15 @@
   }
   .gallery-text h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 18px; }
   .gallery-text p { color: #6d5c53; margin-bottom: 26px; }
+
+  /* ===== Video spotlight ===== */
+  .video-spotlight { background: var(--white); padding: 90px 0; }
+  .video-frame { display: flex; justify-content: center; }
+  .video-frame iframe {
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    max-width: 100%;
+  }
 
   /* ===== Testimonials ===== */
   .reviews { background: var(--brown); color: var(--white); }
@@ -879,6 +898,19 @@
 </section>
 
 <div class="stripe-divider"></div>
+
+<section class="video-spotlight" id="watch">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="eyebrow-label">See Us In Action</span>
+      <h2>Watch the Magic Happen</h2>
+      <p>A quick look inside the studio — because seeing really is believing.</p>
+    </div>
+    <div class="video-frame fade-up">
+      <iframe src="https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1676066156904627%2F&amp;show_text=false&amp;width=267&amp;t=0" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+    </div>
+  </div>
+</section>
 
 <section class="gallery">
   <div class="container gallery-grid">
