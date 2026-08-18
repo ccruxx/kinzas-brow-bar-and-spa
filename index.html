@@ -11,14 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --mist: #c6e9ef;
-    --mist-pale: #e7f6f8;
-    --mist-dark: #157484;
+    --blush: #f9d7e6;
+    --blush-light: #fdf1f7;
     --cream: #faf7f4;
     --gold: #c9a227;
     --gold-dark: #9c7d1c;
-    --sunset: #fc8901;
-    --sunset-dark: #a35801;
+    --magenta: #d6237c;
+    --magenta-dark: #9e1a5c;
     --brown: #201c1d;
     --ink: #201c1d;
     --white: #ffffff;
@@ -66,7 +65,7 @@
     font-size: 0.75rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    color: var(--mist-dark);
+    color: var(--magenta-dark);
     font-weight: 600;
     margin-bottom: 14px;
   }
@@ -86,11 +85,11 @@
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, var(--sunset), var(--sunset-dark));
+    background: linear-gradient(135deg, var(--magenta), var(--magenta-dark));
     color: var(--white);
-    box-shadow: 0 12px 30px -10px rgba(163, 88, 1, 0.55);
+    box-shadow: 0 12px 30px -10px rgba(158, 26, 92, 0.55);
   }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -8px rgba(163, 88, 1, 0.65); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -8px rgba(158, 26, 92, 0.65); }
 
   .btn-outline {
     background: transparent;
@@ -101,7 +100,7 @@
 
   .btn-light {
     background: var(--white);
-    color: var(--mist-dark);
+    color: var(--magenta-dark);
   }
   .btn-light:hover { transform: translateY(-3px); }
 
@@ -120,8 +119,8 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--sunset-dark), #fead4d, var(--sunset), #fead4d, var(--sunset-dark));
-    box-shadow: 0 0 10px 1px rgba(252,137,1,0.7), 0 0 22px 3px rgba(254,173,77,0.4);
+    background: linear-gradient(90deg, var(--magenta-dark), #ff6fb4, var(--magenta), #ff6fb4, var(--magenta-dark));
+    box-shadow: 0 0 10px 1px rgba(214,35,124,0.7), 0 0 22px 3px rgba(255,111,180,0.4);
   }
   header.scrolled { box-shadow: 0 8px 24px -18px rgba(0,0,0,0.25); }
 
@@ -159,7 +158,7 @@
     font-weight: 700;
     color: var(--brown);
   }
-  .logo span { color: var(--sunset-dark); }
+  .logo span { color: var(--magenta-dark); }
 
   nav ul { display: flex; gap: 34px; }
   nav a {
@@ -175,7 +174,7 @@
     position: absolute;
     left: 0; bottom: -2px;
     width: 0; height: 1.5px;
-    background: var(--sunset);
+    background: var(--magenta);
     transition: width 0.25s ease;
   }
   nav a:hover::after { width: 100%; }
@@ -184,7 +183,7 @@
   .nav-phone {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--sunset-dark);
+    color: var(--magenta-dark);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -215,7 +214,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(100deg, rgba(12,7,8,0.88) 0%, rgba(12,7,8,0.82) 38%, rgba(20,11,10,0.55) 62%, rgba(20,11,10,0.3) 100%), url('images/hero-shop.jpg');
+    background-image: linear-gradient(100deg, rgba(28,8,20,0.88) 0%, rgba(28,8,20,0.82) 38%, rgba(58,13,36,0.55) 62%, rgba(58,13,36,0.3) 100%), url('images/hero-shop.jpg');
     background-size: cover;
     background-position: center 35%;
   }
@@ -227,7 +226,7 @@
     margin: 0 auto;
     width: 100%;
   }
-  .hero .eyebrow-label { color: #ffe0b8; text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
+  .hero .eyebrow-label { color: #ffcfe6; text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
   .hero h1 {
     font-size: clamp(2.4rem, 5vw, 3.6rem);
     color: var(--white);
@@ -235,7 +234,7 @@
     margin-bottom: 20px;
     text-shadow: 0 3px 18px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.5);
   }
-  .hero h1 em { color: #ffcb8a; font-style: italic; }
+  .hero h1 em { color: #ff9cc9; font-style: italic; }
   .hero p {
     color: rgba(255,255,255,0.95);
     font-size: 1.05rem;
@@ -312,7 +311,7 @@
     padding: 20px 26px;
     text-align: center;
   }
-  .about-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--sunset-dark); }
+  .about-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--magenta-dark); }
   .about-badge span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7a71; }
 
   .about-copy h2 { margin-bottom: 20px; font-size: clamp(1.8rem, 3vw, 2.4rem); }
@@ -362,11 +361,11 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--sunset-dark);
+    color: var(--magenta-dark);
   }
 
   /* ===== Services ===== */
-  .services { background: var(--mist-pale); }
+  .services { background: var(--blush-light); }
   .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -384,7 +383,7 @@
   .service-icon {
     width: 46px; height: 46px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--mist), var(--mist-pale));
+    background: linear-gradient(135deg, var(--blush), #fbe6f0);
     display: flex; align-items: center; justify-content: center;
     font-size: 1.3rem;
     margin-bottom: 18px;
@@ -439,7 +438,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--sunset-dark);
+    color: var(--magenta-dark);
   }
   .carousel-arrow {
     display: none;
@@ -455,12 +454,12 @@
     cursor: pointer;
     font-size: 1.5rem;
     line-height: 1;
-    color: var(--sunset-dark);
+    color: var(--magenta-dark);
     z-index: 3;
     align-items: center;
     justify-content: center;
   }
-  .carousel-arrow:hover { background: var(--sunset); color: var(--white); }
+  .carousel-arrow:hover { background: var(--magenta); color: var(--white); }
   .carousel-arrow.prev { left: -22px; }
   .carousel-arrow.next { right: -22px; }
   @media (min-width: 640px) {
@@ -482,7 +481,7 @@
     cursor: pointer;
     transition: background 0.2s ease, transform 0.2s ease;
   }
-  .carousel-dot.active { background: var(--sunset-dark); transform: scale(1.35); }
+  .carousel-dot.active { background: var(--magenta-dark); transform: scale(1.35); }
 
   /* ===== Gallery strip ===== */
   .gallery { background: var(--cream); padding: 90px 0; }
@@ -550,7 +549,7 @@
     align-items: stretch;
   }
   .visit-card {
-    background: var(--mist-pale);
+    background: var(--blush-light);
     border-radius: 18px;
     padding: 40px;
   }
@@ -586,7 +585,7 @@
   .map-wrap iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
 
   /* ===== Contact ===== */
-  .contact { background: var(--mist-pale); }
+  .contact { background: var(--blush-light); }
   .contact-grid {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
@@ -855,7 +854,7 @@
         <p>Personalized, natural skincare guidance from Kinza to help you build a routine that actually works.</p>
       </div>
     </div>
-    <p class="services-note">For current pricing, call or text <a href="tel:+14054733752" style="color:var(--sunset-dark); font-weight:600;">(405) 473-3752</a> or email <a href="mailto:kbrowspa@gmail.com" style="color:var(--sunset-dark); font-weight:600;">kbrowspa@gmail.com</a> and we'll get you an exact quote.</p>
+    <p class="services-note">For current pricing, call or text <a href="tel:+14054733752" style="color:var(--magenta-dark); font-weight:600;">(405) 473-3752</a> or email <a href="mailto:kbrowspa@gmail.com" style="color:var(--magenta-dark); font-weight:600;">kbrowspa@gmail.com</a> and we'll get you an exact quote.</p>
   </div>
 </section>
 
