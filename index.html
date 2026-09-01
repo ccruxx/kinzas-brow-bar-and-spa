@@ -1102,10 +1102,10 @@
       </div>
     </div>
     <div class="fade-up">
-      <form class="contact-form" id="bookingForm" novalidate>
+      <form class="contact-form" id="bookingForm" novalidate autocomplete="on">
         <div class="hp-field" aria-hidden="true">
-          <label for="company">Company</label>
-          <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+          <label for="hp_ref">Leave this field empty</label>
+          <input type="text" id="hp_ref" name="hp_ref" tabindex="-1" autocomplete="off">
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -1299,7 +1299,7 @@
       service: val('service'),
       preferred: val('preferred'),
       message: val('message'),
-      company: val('company')
+      hp_ref: val('hp_ref')
     };
 
     if (!payload.name)  return showError('Please enter your name.');

@@ -77,7 +77,13 @@ module.exports = async (req, res) => {
 
   // Honeypot: real people never see or fill this field. Bots do.
   // Return success so the bot has no signal that it was caught.
-  if (clean(body.company, 100)) {
+  //
+  // The field MUST NOT be named anything a browser autofill profile recognises
+  // (company, organization, address, etc). Chrome fills those even when the input
+  // is off-screen with autocomplete="off", which silently discards real bookings.
+  const trap = clean(body.hp_ref, 100);
+  if (trap) {
+    console.warn(`Honeypot triggered, no email sent. hp_ref=${JSON.stringify(trap)}`);
     return res.status(200).json({ ok: true });
   }
 
@@ -168,7 +174,8 @@ module.exports = async (req, res) => {
 
   try {
     // The notification is the one that must not fail - send it first and on its own.
-    await sendEmail(apiKey, notification);
+    const sent = await sendEmail(apiKey, notification);
+    console.log(`Booking notification sent to ${TO_ADDRESS}, resend id ${sent && sent.id}`);
   } catch (err) {
     console.error('Booking notification failed:', err.message);
     return res
