@@ -707,6 +707,30 @@
     font-size: 0.88rem;
     margin-top: 16px;
   }
+  .form-error {
+    display: none;
+    background: #fdecec;
+    color: #8e2f2f;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    margin-top: 16px;
+  }
+  .form-error a { color: #8e2f2f; font-weight: 600; }
+  /* Honeypot - kept out of sight and out of the tab order for real visitors. */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .contact-form button[disabled] {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
 
   /* ===== Footer ===== */
   footer {
@@ -1078,7 +1102,11 @@
       </div>
     </div>
     <div class="fade-up">
-      <form class="contact-form" id="bookingForm">
+      <form class="contact-form" id="bookingForm" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+        </div>
         <div class="form-row">
           <div class="form-group">
             <label for="name">Full Name</label>
@@ -1088,6 +1116,10 @@
             <label for="phone">Phone Number</label>
             <input type="tel" id="phone" name="phone" placeholder="(405) 555-0123" required>
           </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email" required>
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -1114,8 +1146,9 @@
           <textarea id="message" name="message" placeholder="Tell us a bit about what you're looking for..."></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Request</button>
-        <p class="form-note">This form opens your email app pre-filled with your request — we'll confirm your appointment as soon as we see it. For faster booking, feel free to call or walk in!</p>
-        <div class="form-success" id="formSuccess">Thanks! Your email app should now be open with your request ready to send.</div>
+        <p class="form-note">We'll email you a confirmation right away and follow up to lock in your time. For faster booking, feel free to call or walk in!</p>
+        <div class="form-success" id="formSuccess">Thanks! Your request is in — check your email for a confirmation, and we'll be in touch shortly to set your time.</div>
+        <div class="form-error" id="formError">Something went wrong sending that. Please call or text <a href="tel:+14054733752">(405) 473-3752</a> and we'll get you booked.</div>
       </form>
     </div>
   </div>
@@ -1241,21 +1274,67 @@
   })();
 
   const form = document.getElementById('bookingForm');
-  form.addEventListener('submit', function (e) {
+  const formSuccess = document.getElementById('formSuccess');
+  const formError = document.getElementById('formError');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitLabel = submitBtn.textContent;
+
+  const val = (id) => document.getElementById(id).value.trim();
+
+  function showError(msg) {
+    formError.innerHTML = msg;
+    formError.style.display = 'block';
+    formSuccess.style.display = 'none';
+  }
+
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const service = document.getElementById('service').value;
-    const preferred = document.getElementById('preferred').value;
-    const message = document.getElementById('message').value;
+    formError.style.display = 'none';
+    formSuccess.style.display = 'none';
 
-    const subject = encodeURIComponent(`Appointment Request — ${service}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nPhone: ${phone}\nService: ${service}\nPreferred Day/Time: ${preferred}\n\nMessage:\n${message}`
-    );
-    window.location.href = `mailto:kbrowspa@gmail.com?subject=${subject}&body=${body}`;
+    const payload = {
+      name: val('name'),
+      phone: val('phone'),
+      email: val('email'),
+      service: val('service'),
+      preferred: val('preferred'),
+      message: val('message'),
+      company: val('company')
+    };
 
-    document.getElementById('formSuccess').style.display = 'block';
+    if (!payload.name)  return showError('Please enter your name.');
+    if (!payload.phone) return showError('Please enter a phone number so we can reach you.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
+      return showError('Please enter a valid email address.');
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending\u2026';
+
+    try {
+      const res = await fetch('/api/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Request failed');
+      }
+
+      form.reset();
+      formSuccess.style.display = 'block';
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      showError(
+        (err && err.message && err.message !== 'Request failed' ? err.message + ' ' : '') +
+        'If this keeps happening, call or text <a href="tel:+14054733752">(405) 473-3752</a>.'
+      );
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+    }
   });
 </script>
 
