@@ -63,7 +63,7 @@
 <link rel="icon" href="https://d8j0ntlcm91z4.cloudfront.net/user_3DvFCl3iAqw2IySXddme4qMwG7f/hf_20260813_033815_87b2423a-d2d5-44dc-b5b7-2bc1a4a3b563.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..800,100;1,9..144,500..700,100&family=Yellowtail&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <style>
   :root {
     /* 50s diner palette pulled straight from the refreshed shop */
@@ -971,6 +971,129 @@
   @media (prefers-reduced-motion: reduce) {
     .btn, .service-card, .tour-photos button { transition: none; }
   }
+
+  /* =========================================================
+     TASTE PASS — fun spot, less shouting
+     ========================================================= */
+  :root {
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'DM Sans', system-ui, sans-serif;
+    --script: 'Yellowtail', cursive;
+    --ink: #2A1F24;
+    --brown: #2A1F24;
+    --cream: #FFF9F1;
+  }
+  body { font-family: var(--body); font-size: 1.0625rem; color: var(--ink); background: var(--cream); }
+  h1, h2, h3, .serif {
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 96;
+    font-weight: 700; letter-spacing: -0.015em; line-height: 1.05; color: var(--ink);
+  }
+  h3 { font-variation-settings: 'SOFT' 100, 'opsz' 24; font-weight: 650; }
+  .section-head { margin-bottom: 52px; }
+  .section-head h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); }
+  .section-head p { color: #6B5960; font-size: 1.08rem; }
+  :focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
+
+  /* Buttons: keep the sticker, lighter touch */
+  .btn { border: 2px solid var(--ink); font-family: var(--body); font-weight: 600; letter-spacing: 0; }
+  .btn-primary { box-shadow: 3px 3px 0 var(--ink); }
+  .btn-primary:hover { box-shadow: 5px 5px 0 var(--ink); }
+  .btn-light, .btn-outline { box-shadow: 3px 3px 0 var(--ink); }
+  .btn-outline { box-shadow: 3px 3px 0 var(--aqua); }
+
+  /* Header */
+  header { background: rgba(255,249,241,0.92); border-bottom: 1px solid rgba(42,31,36,0.08); }
+  .logo { font-family: var(--script); font-size: 1.75rem; font-weight: 400; color: var(--ink); }
+  .logo span { color: var(--magenta); }
+  nav a { font-weight: 500; }
+
+  /* Hero: the neon sign moment */
+  .hero-content { max-width: 680px; }
+  .hero p.neon {
+    font-family: var(--script);
+    font-size: clamp(4.2rem, 11vw, 8rem);
+    line-height: 0.9;
+    color: #FFE6F2;
+    margin: 0 0 18px -6px;
+    max-width: none;
+    text-shadow:
+      0 0 4px #fff,
+      0 0 12px #FF6EB4,
+      0 0 26px #FF3D9A,
+      0 0 52px #FF3D9A,
+      0 0 90px rgba(255,61,154,0.6);
+    animation: neonOn 2.2s ease-out 0.3s both;
+  }
+  @keyframes neonOn {
+    0% { opacity: 0.1; } 8% { opacity: 1; } 12% { opacity: 0.25; } 18% { opacity: 1; }
+    24% { opacity: 0.5; } 30%, 100% { opacity: 1; }
+  }
+  .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 650; max-width: 16ch; color: #fff; }
+  .hero p { font-size: 1.12rem; }
+  .hero-stats strong { font-family: var(--display); font-variation-settings: 'SOFT' 100; color: var(--butter); }
+  .hero-stats span { text-transform: none; letter-spacing: 0; font-size: 0.92rem; }
+
+  /* Marquee band */
+  .marquee { background: var(--magenta); color: #fff; overflow: hidden; border-block: 2px solid var(--ink); }
+  .marquee-track { display: flex; align-items: center; gap: 28px; width: max-content; padding: 16px 0; animation: marquee 40s linear infinite; }
+  .marquee span { font-family: var(--display); font-style: italic; font-variation-settings: 'SOFT' 100; font-weight: 600; font-size: 1.5rem; white-space: nowrap; }
+  .marquee i { font-style: normal; color: var(--butter); font-size: 1.1rem; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Quieter frames: soft corners + one colored offset, no black outlines */
+  .about-img-wrap img { border: 0; border-radius: 999px 999px 24px 24px; box-shadow: 14px 14px 0 var(--aqua); }
+  .about-badge { border: 0; box-shadow: none; background: var(--butter); border-radius: 999px; padding: 22px 26px; }
+  .about-point .dot { border: 0; width: 10px; height: 10px; margin-top: 9px; }
+  .team-photo-wrap { border: 0; border-radius: 999px 999px 20px 20px; box-shadow: 8px 8px 0 var(--blush); }
+  .team-card:nth-child(2) .team-photo-wrap { box-shadow: 8px 8px 0 var(--aqua); }
+  .team-card:nth-child(3) .team-photo-wrap { box-shadow: 8px 8px 0 var(--butter); }
+  .team-card:nth-child(4) .team-photo-wrap { box-shadow: 8px 8px 0 var(--cherry); }
+  .team-card h3 { font-size: 1.4rem; }
+  .team-role { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.95rem; color: #8A3A62; }
+
+  .services { background-image: none; }
+  .service-card { border: 0; box-shadow: none; border-radius: 22px; padding: 32px 28px; }
+  .service-card:hover { transform: none; box-shadow: none; }
+  .service-icon { border: 0; }
+  .service-card h3 { font-size: 1.3rem; }
+
+  .grass-pattern { background-image: none; background-color: var(--aqua-light); }
+  .stripe-divider { height: 22px; background-size: 22px 22px; border: 0; }
+  .results-frame { border: 0; box-shadow: 10px 10px 0 var(--blush); border-radius: 22px; }
+  .carousel-caption { text-transform: none; letter-spacing: 0; font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--ink); }
+  .carousel-arrow { border: 0; box-shadow: 0 6px 16px -6px rgba(42,31,36,0.35); }
+  .video-frame iframe { border: 0; box-shadow: 10px 10px 0 var(--aqua); }
+
+  .tour-video { border: 0; box-shadow: 12px 12px 0 var(--aqua); border-radius: 28px; }
+  .tour-photos button, .tour-photos button:nth-child(n) { border: 0; border-radius: 18px; box-shadow: none; }
+  .tour-photos img { transition: transform 0.4s ease; }
+  .tour-photos button:hover { transform: none; }
+  .tour-photos button:hover img { transform: scale(1.04); }
+
+  .review-card { border: 0; border-top: 6px solid var(--magenta); border-radius: 18px; background: rgba(255,255,255,0.06); }
+  .review-card p { font-family: var(--display); font-style: italic; font-variation-settings: 'SOFT' 100; font-size: 1.12rem; line-height: 1.5; }
+  .review-rating-badge strong { font-family: var(--display); }
+
+  .visit-card { border: 0; box-shadow: none; border-radius: 24px; }
+  .map-wrap { border: 0; box-shadow: 10px 10px 0 var(--blush); border-radius: 24px; }
+  form.contact-form { border: 0; box-shadow: 10px 10px 0 var(--aqua); border-radius: 24px; }
+  .form-group label { font-weight: 600; }
+  .form-group input, .form-group select, .form-group textarea { font-family: var(--body); border-radius: 12px; background: #fff; }
+  .contact-info .ico, .social-row a { border: 0; box-shadow: 0 6px 14px -8px rgba(42,31,36,0.4); }
+
+  .footer-logo { font-family: var(--script); font-size: 1.9rem; }
+
+  @media (max-width: 560px) {
+    .logo { font-size: 1.45rem; }
+    .nav-cta { display: none; }
+    .menu-toggle { margin-left: auto; }
+    .marquee span { font-size: 1.2rem; }
+    .about-img-wrap img { box-shadow: 8px 8px 0 var(--aqua); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .neon, .marquee-track { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -981,7 +1104,7 @@
     <nav>
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#shop">The Shop</a></li>
+        <li><a href="#shop">The shop</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#visit">Visit</a></li>
@@ -990,7 +1113,7 @@
     </nav>
     <div class="nav-cta">
       <a class="nav-phone" href="tel:+14054733752">📞 (405) 473-3752</a>
-      <a class="btn btn-primary" href="#contact" style="padding:11px 24px;">Book a Visit</a>
+      <a class="btn btn-primary" href="#contact" style="padding:11px 24px;">Book a visit</a>
     </div>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
@@ -998,11 +1121,11 @@
 
 <section class="hero" id="home">
   <div class="hero-content">
-    <span class="eyebrow-label">Norman, Oklahoma · Est. 2020</span>
-    <h1>Beautifully Shaped Brows, <em>Effortlessly</em> You</h1>
-    <p>Norman's favorite brow bar for expert threading, shaping, tinting &amp; spa care — walk-ins always welcome, family owned, and trusted by thousands of happy clients.</p>
+    <p class="neon" aria-hidden="true">Kinza&rsquo;s</p>
+    <h1>Norman&rsquo;s favorite little brow bar.</h1>
+    <p>Threading, tinting, lashes and spa care in the brightest room on Main Street. Walk-ins welcome, family owned since 2020.</p>
     <div class="hero-actions">
-      <a href="#contact" class="btn btn-primary">Book Your Appointment</a>
+      <a href="#contact" class="btn btn-primary">Book an appointment</a>
       <a href="tel:+14054733752" class="btn btn-light">Call (405) 473-3752</a>
     </div>
     <div class="hero-stats">
@@ -1011,8 +1134,14 @@
       <div><strong>Walk-Ins</strong><span>Always Welcome</span></div>
     </div>
   </div>
-  <div class="scroll-cue">Scroll</div>
-</section>
+  </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Eyebrow threading</span><i>✦</i><span>Brow tinting</span><i>✦</i><span>Lash lifts</span><i>✦</i><span>Lamination</span><i>✦</i><span>Full face threading</span><i>✦</i><span>Waxing</span><i>✦</i><span>Facials</span><i>✦</i><span>Henna</span><i>✦</i>
+    <span>Eyebrow threading</span><i>✦</i><span>Brow tinting</span><i>✦</i><span>Lash lifts</span><i>✦</i><span>Lamination</span><i>✦</i><span>Full face threading</span><i>✦</i><span>Waxing</span><i>✦</i><span>Facials</span><i>✦</i><span>Henna</span><i>✦</i>
+  </div>
+</div>
 
 <section class="about" id="about">
   <div class="container about-grid">
@@ -1021,8 +1150,7 @@
       <div class="about-badge"><strong>140+</strong><span>5-Star Reviews</span></div>
     </div>
     <div class="about-copy fade-up">
-      <span class="eyebrow-label">Our Story</span>
-      <h2>A Family-Owned Brow Bar Norman Trusts</h2>
+      <h2>A family-owned brow bar Norman trusts</h2>
       <p>Since 2020, Kinza and her team have been perfecting brows and pampering clients from our cozy studio on West Main Street. What started as a single threading chair has grown into Norman's go-to spot for brows, lashes, waxing, and facials — without ever losing that personal, welcoming touch.</p>
       <p>Whether you're a first-time walk-in or a client of five-plus years, our artists take the time to listen, shape brows that suit <em>you</em>, and send you off feeling confident.</p>
       <p>To us, our customers are family. We take huge pride in celebrating diversity, delivering genuine, personal customer service, and building a real community here in Norman — one appointment at a time.</p>
@@ -1039,8 +1167,7 @@
 <section class="team" id="team">
   <div class="container">
     <div class="section-head fade-up">
-      <span class="eyebrow-label">Meet the Team</span>
-      <h2>The Faces Behind Your Favorite Brows</h2>
+      <h2>Meet the crew</h2>
       <p>Kinza built this shop around a simple idea: every client should leave feeling seen, cared for, and confident. That same warmth carries through her whole team of licensed artists — skilled, welcoming, and always up for a laugh between appointments.</p>
     </div>
     <div class="team-grid3">
@@ -1074,7 +1201,7 @@
       </div>
     </div>
     <div class="fade-up" style="text-align:center; margin-top:44px;">
-      <a href="#contact" class="btn btn-outline">Come Say Hi</a>
+      <a href="#contact" class="btn btn-outline">Come say hi</a>
     </div>
   </div>
 </section>
@@ -1082,34 +1209,33 @@
 <section class="services" id="services">
   <div class="container">
     <div class="section-head fade-up">
-      <span class="eyebrow-label">What We Offer</span>
-      <h2>Brow &amp; Spa Services</h2>
+      <h2>The menu</h2>
       <p>From precision threading to relaxing facials, every service is tailored to you. Call, text, or email us for current pricing.</p>
     </div>
     <div class="services-grid">
       <div class="service-card fade-up">
         <div class="service-icon">✦</div>
-        <h3>Eyebrow Threading</h3>
+        <h3>Eyebrow threading</h3>
         <p>Our signature service — precise, long-lasting shaping using traditional threading technique. In and out in 15-20 minutes.</p>
       </div>
       <div class="service-card fade-up">
         <div class="service-icon">◡</div>
-        <h3>Eyebrow Shaping &amp; Design</h3>
+        <h3>Brow shaping and design</h3>
         <p>Custom shaping that works with your natural brow — kept full, thick, or sculpted exactly how you like it.</p>
       </div>
       <div class="service-card fade-up">
         <div class="service-icon">❀</div>
-        <h3>Brow Tinting</h3>
+        <h3>Brow tinting</h3>
         <p>Custom-mixed tint for fuller, more defined brows that hold their color and shape for weeks.</p>
       </div>
       <div class="service-card fade-up">
         <div class="service-icon">〰</div>
-        <h3>Full Face Threading</h3>
+        <h3>Full face threading</h3>
         <p>Includes upper lip, chin &amp; face threading for smooth, fuzz-free skin — gentle on sensitive skin.</p>
       </div>
       <div class="service-card fade-up">
         <div class="service-icon">☾</div>
-        <h3>Lash Lifts &amp; Lamination</h3>
+        <h3>Lash lifts and lamination</h3>
         <p>Lifted, curled lashes or laminated brows for a low-maintenance, wide-awake look that lasts for weeks.</p>
       </div>
       <div class="service-card fade-up">
@@ -1119,7 +1245,7 @@
       </div>
       <div class="service-card fade-up">
         <div class="service-icon">❋</div>
-        <h3>Facials &amp; Microdermabrasion</h3>
+        <h3>Facials and microdermabrasion</h3>
         <p>Holistic, natural skincare treatments that refresh your glow and help manage acne &amp; texture.</p>
       </div>
       <div class="service-card fade-up">
@@ -1137,8 +1263,7 @@
 <section class="results grass-pattern" id="results">
   <div class="container">
     <div class="section-head fade-up">
-      <span class="eyebrow-label">Real Results</span>
-      <h2>See the Difference for Yourself</h2>
+      <h2>Real brows, real results</h2>
       <p>Actual clients, straight from our chair. No filters — just real before &amp; afters. Swipe through to see more.</p>
     </div>
     <div class="results-carousel fade-up">
@@ -1180,8 +1305,7 @@
 <section class="video-spotlight" id="watch">
   <div class="container">
     <div class="section-head fade-up">
-      <span class="eyebrow-label">See Us In Action</span>
-      <h2>Watch the Magic Happen</h2>
+      <h2>Watch the magic happen</h2>
       <p>A quick look inside the studio — because seeing really is believing.</p>
     </div>
     <div class="video-frame fade-up">
@@ -1193,9 +1317,8 @@
 <section class="shop-tour" id="shop">
   <div class="container">
     <div class="section-head fade-up">
-      <span class="eyebrow-label">Our Shop</span>
-      <h2>Same Kinza's, With a Little Extra Glow</h2>
-      <p>We gave the shop a fresh, retro refresh — bubblegum pink, aqua, butter yellow and cherry red all around. Same team, same care, same brows you trust. Take a peek!</p>
+      <h2>Pull up a chair</h2>
+      <p>Bubblegum pink, aqua, butter yellow and cherry red. Same team, same care, same brows you trust, in a room that&rsquo;s a lot more fun to sit in. Tap a photo to look around.</p>
     </div>
     <div class="tour-grid">
       <div class="tour-video fade-up">
@@ -1211,8 +1334,8 @@
           <button type="button" data-full="images/shop/shop-7370.webp" aria-label="View larger: Front windows and stations at Kinza's"><picture><source srcset="images/shop/shop-7370-800.webp" type="image/webp"><img src="images/shop/shop-7370.jpg" alt="Front windows and stations at Kinza's" loading="lazy" width="800" height="600"></picture></button>
         </div>
         <div class="tour-cta">
-          <a href="#contact" class="btn btn-primary">Book Your Visit</a>
-          <a href="#visit" class="btn btn-outline">Get Directions</a>
+          <a href="#contact" class="btn btn-primary">Book a visit</a>
+          <a href="#visit" class="btn btn-outline">Get directions</a>
         </div>
       </div>
     </div>
@@ -1227,7 +1350,7 @@
   <div class="container">
     <div class="section-head fade-up">
       <div class="review-rating-badge"><strong>4.8</strong><span>★★★★★ &nbsp;|&nbsp; 140 Google Reviews</span></div>
-      <h2>Loved by Norman, One Brow at a Time</h2>
+      <h2>Loved by Norman, one brow at a time</h2>
       <p>A few words from clients who keep coming back.</p>
     </div>
     <div class="review-grid">
@@ -1274,7 +1397,7 @@
 <section class="visit" id="visit">
   <div class="container visit-grid">
     <div class="visit-card fade-up">
-      <h3>Hours &amp; Location</h3>
+      <h3>Hours &amp; location</h3>
       <div class="hours-row"><span>Monday</span><span>12:00 PM – 6:00 PM</span></div>
       <div class="hours-row"><span>Tuesday – Friday</span><span>11:00 AM – 7:00 PM</span></div>
       <div class="hours-row"><span>Saturday</span><span>11:00 AM – 7:00 PM</span></div>
@@ -1302,8 +1425,7 @@
 <section class="contact" id="contact">
   <div class="container contact-grid">
     <div class="contact-info fade-up">
-      <span class="eyebrow-label">Get In Touch</span>
-      <h2>Let's Get You Booked</h2>
+      <h2>Let&rsquo;s get you booked</h2>
       <p>Send us a message and we'll get back to you to confirm your appointment — or skip the wait and give us a call. We take walk-ins for threading too!</p>
       <a href="tel:+14054733752" class="contact-line"><span class="ico">📞</span> (405) 473-3752</a>
       <a href="mailto:kbrowspa@gmail.com" class="contact-line"><span class="ico">✉️</span> kbrowspa@gmail.com</a>
@@ -1359,7 +1481,7 @@
           <label for="message">Message</label>
           <textarea id="message" name="message" placeholder="Tell us a bit about what you're looking for..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Request</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send booking request</button>
         <p class="form-note">We'll email you a confirmation right away and follow up to lock in your time. For faster booking, feel free to call or walk in!</p>
         <div class="form-success" id="formSuccess">Thanks! Your request is in — check your email for a confirmation, and we'll be in touch shortly to set your time.</div>
         <div class="form-error" id="formError">Something went wrong sending that. Please call or text <a href="tel:+14054733752">(405) 473-3752</a> and we'll get you booked.</div>
