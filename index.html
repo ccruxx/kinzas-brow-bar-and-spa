@@ -398,8 +398,8 @@
   .team { background: var(--white); }
   .team-grid3 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 34px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
   }
   .team-card { text-align: center; }
   .team-photo-wrap {
@@ -775,6 +775,7 @@
     .team-card:nth-child(1) { order: 2; }
     .team-card:nth-child(2) { order: 1; }
     .team-card:nth-child(3) { order: 3; }
+    .team-card:nth-child(4) { order: 4; }
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .review-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; }
@@ -864,6 +865,9 @@
   .team-photo-wrap { border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--blush); }
   .team-card:nth-child(2) .team-photo-wrap { box-shadow: 6px 6px 0 var(--aqua); }
   .team-card:nth-child(3) .team-photo-wrap { box-shadow: 6px 6px 0 var(--butter); }
+  .team-card:nth-child(4) .team-photo-wrap { box-shadow: 6px 6px 0 var(--cherry); }
+  .team-photo-wrap img { height: auto; }
+  @media (max-width: 1100px) and (min-width: 901px) { .team-grid3 { grid-template-columns: repeat(2, 1fr); max-width: 720px; margin: 0 auto; } }
   .team-role { color: var(--magenta-dark); }
 
   /* Services: diner menu cards in rotating shop colors */
@@ -1025,7 +1029,7 @@
       <div class="about-points">
         <div class="about-point"><span class="dot"></span> Walk-ins welcome, first come first served</div>
         <div class="about-point"><span class="dot"></span> Family owned &amp; operated since 2020</div>
-        <div class="about-point"><span class="dot"></span> Skilled artists: Kinza, Vanessa &amp; Gracie</div>
+        <div class="about-point"><span class="dot"></span> Skilled artists: Kinza, Vanessa, Gracie &amp; Juju</div>
         <div class="about-point"><span class="dot"></span> Proud to support OU &amp; Norman High students</div>
       </div>
     </div>
@@ -1060,6 +1064,13 @@
         </div>
         <h3>Gracie C</h3>
         <span class="team-role">Licensed Brow Threading Technician</span>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-photo-wrap">
+          <picture><source srcset="images/team-juju.webp" type="image/webp"><img src="images/team-juju.jpg" alt="Juju, Licensed Threader at Kinza's Brow Bar &amp; Spa" width="800" height="1000" loading="lazy"></picture>
+        </div>
+        <h3>Juju</h3>
+        <span class="team-role">Licensed Threader</span>
       </div>
     </div>
     <div class="fade-up" style="text-align:center; margin-top:44px;">
